@@ -11,32 +11,39 @@ const logFormat = winston.format.combine(
   winston.format.json()
 );
 
-// Create logger
-export const logger = winston.createLogger({
-  level: process.env.LOG_LEVEL || 'info',
-  format: logFormat,
-  transports: [
-    // Console transport
-    new winston.transports.Console({
-      format: winston.format.combine(
-        winston.format.colorize(),
-        winston.format.printf(({ timestamp, level, message, ...meta }) => {
-          return `${timestamp} [${level}]: ${message} ${
-            Object.keys(meta).length ? JSON.stringify(meta, null, 2) : ''
-          }`;
-        })
-      ),
-    }),
-    // File transport - errors
+// Create transports array
+const transports: winston.transport[] = [
+  // Console transport (always enabled)
+  new winston.transports.Console({
+    format: winston.format.combine(
+      winston.format.colorize(),
+      winston.format.printf(({ timestamp, level, message, ...meta }) => {
+        return `${timestamp} [${level}]: ${message} ${
+          Object.keys(meta).length ? JSON.stringify(meta, null, 2) : ''
+        }`;
+      })
+    ),
+  }),
+];
+
+// Only add file transports if not in Vercel (serverless can't write files)
+if (!process.env.VERCEL) {
+  transports.push(
     new winston.transports.File({
       filename: path.join(logDir, 'error.log'),
       level: 'error',
     }),
-    // File transport - all logs
     new winston.transports.File({
       filename: path.join(logDir, 'combined.log'),
-    }),
-  ],
+    })
+  );
+}
+
+// Create logger
+export const logger = winston.createLogger({
+  level: process.env.LOG_LEVEL || 'info',
+  format: logFormat,
+  transports,
 });
 
 // If not in production, log to console with pretty format

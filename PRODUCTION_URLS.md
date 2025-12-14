@@ -1,20 +1,22 @@
 # 🌐 Truvamate Production URLs
 
-## 📝 Fill in after deployment:
+# 🌐 Truvamate Production URLs
+
+## 📝 Deployment Info:
 
 ### Vercel Deployments:
 ```
-Backend URL:  https://_________________________________.vercel.app
-Frontend URL: https://_________________________________.vercel.app
+Backend URL:  https://truvamate-marketplace-m0pdlwlzf-weenahee04-8034s-projects.vercel.app
+Frontend URL: https://truvamate-marketplace-p9lv66ib2-weenahee04-8034s-projects.vercel.app
 ```
 
 ### API Endpoints:
 ```
-Health Check: https://_________________________________.vercel.app/health
-API Info:     https://_________________________________.vercel.app/api
-Referrals:    https://_________________________________.vercel.app/api/referrals
-Orders:       https://_________________________________.vercel.app/api/orders
-Products:     https://_________________________________.vercel.app/api/products
+Health Check: https://truvamate-marketplace-m0pdlwlzf-weenahee04-8034s-projects.vercel.app/health
+API Info:     https://truvamate-marketplace-m0pdlwlzf-weenahee04-8034s-projects.vercel.app/api
+Referrals:    https://truvamate-marketplace-m0pdlwlzf-weenahee04-8034s-projects.vercel.app/api/referrals
+Orders:       https://truvamate-marketplace-m0pdlwlzf-weenahee04-8034s-projects.vercel.app/api/orders
+Products:     https://truvamate-marketplace-m0pdlwlzf-weenahee04-8034s-projects.vercel.app/api/products
 ```
 
 ### Firebase:
@@ -26,8 +28,9 @@ Storage Bucket: truvamate-e3b97.firebasestorage.app
 
 ### Vercel Dashboard Links:
 ```
-Backend Project:  https://vercel.com/___________/truvamate-backend
-Frontend Project: https://vercel.com/___________/truvamate-marketplace
+Backend Project:  https://vercel.com/weenahee04-8034s-projects/truvamate-marketplace
+Frontend Project: https://vercel.com/weenahee04-8034s-projects/truvamate-marketplace
+Settings:         https://vercel.com/weenahee04-8034s-projects/truvamate-marketplace/settings/environment-variables
 ```
 
 ---
@@ -49,11 +52,11 @@ Start-Process "https://YOUR_FRONTEND_URL.vercel.app"
 
 ## 📞 Important Info:
 
-- **Deployment Date:** _______________
-- **Deployed By:** _______________
-- **Git Commit:** _______________
-- **Backend Version:** _______________
-- **Frontend Version:** _______________
+- **Deployment Date:** December 14, 2025
+- **Deployed By:** weenahee04-8034
+- **Git Commit:** 3bddaab (Initial deployment)
+- **Backend Version:** 1.0.0
+- **Frontend Version:** 0.0.0
 
 ---
 

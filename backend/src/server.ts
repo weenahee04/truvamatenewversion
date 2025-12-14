@@ -43,25 +43,45 @@ app.use('/api', routes);
 // Error handling
 app.use(errorHandler);
 
-// Initialize Firebase and start server
-const startServer = async () => {
-  try {
-    // Import Firebase to initialize it
-    await import('./config/firebase');
-    logger.info('✅ Firebase connected successfully');
+// Initialize Firebase manually (don't auto-call startServer)
+let firebaseInitialized = false;
 
-    // Start server
-    app.listen(PORT, () => {
-      logger.info(`🚀 Server running on port ${PORT}`);
-      logger.info(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
-      logger.info(`📡 API URL: http://localhost:${PORT}`);
-      logger.info(`🔥 Firebase Project: ${process.env.FIREBASE_PROJECT_ID}`);
-    });
-  } catch (error) {
-    logger.error('❌ Failed to start server:', error);
-    process.exit(1);
+const initializeFirebase = async () => {
+  if (!firebaseInitialized) {
+    try {
+      await import('./config/firebase');
+      logger.info('✅ Firebase connected successfully');
+      firebaseInitialized = true;
+    } catch (error) {
+      logger.error('❌ Firebase initialization failed:', error);
+      throw error;
+    }
   }
 };
+
+// For Vercel, export app and initialize Firebase on first request
+if (process.env.VERCEL) {
+  // In Vercel, initialize Firebase once
+  initializeFirebase().catch(err => logger.error('Firebase init error:', err));
+} else {
+  // Local development - start server normally
+  const startServer = async () => {
+    try {
+      await initializeFirebase();
+      app.listen(PORT, () => {
+        logger.info(`🚀 Server running on port ${PORT}`);
+        logger.info(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+        logger.info(`📡 API URL: http://localhost:${PORT}`);
+        logger.info(`🔥 Firebase Project: ${process.env.FIREBASE_PROJECT_ID}`);
+      });
+    } catch (error) {
+      logger.error('❌ Failed to start server:', error);
+      process.exit(1);
+    }
+  };
+
+  startServer();
+}
 
 // Handle unhandled rejections
 process.on('unhandledRejection', (reason, promise) => {
@@ -71,15 +91,17 @@ process.on('unhandledRejection', (reason, promise) => {
 // Handle uncaught exceptions
 process.on('uncaughtException', (error) => {
   logger.error('Uncaught Exception:', error);
-  process.exit(1);
+  if (!process.env.VERCEL) {
+    process.exit(1);
+  }
 });
 
 // Graceful shutdown
 process.on('SIGTERM', () => {
   logger.info('SIGTERM received, shutting down gracefully');
-  process.exit(0);
+  if (!process.env.VERCEL) {
+    process.exit(0);
+  }
 });
-
-startServer();
 
 export default app;

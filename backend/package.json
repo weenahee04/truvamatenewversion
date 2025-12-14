@@ -23,6 +23,7 @@
   "license": "MIT",
   "dependencies": {
     "@sendgrid/mail": "^8.1.0",
+    "@vendia/serverless-express": "^4.12.6",
     "axios": "^1.6.2",
     "cors": "^2.8.5",
     "date-fns": "^3.0.0",
@@ -42,6 +43,7 @@
     "@types/node": "^20.10.5",
     "@typescript-eslint/eslint-plugin": "^6.15.0",
     "@typescript-eslint/parser": "^6.15.0",
+    "@vercel/node": "^5.5.15",
     "eslint": "^8.56.0",
     "nodemon": "^3.0.2",
     "prettier": "^3.1.1",
