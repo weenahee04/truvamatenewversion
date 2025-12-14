@@ -1,7 +1,7 @@
 // API Configuration
 export const API_BASE_URL = import.meta.env.VITE_API_URL || 
   (import.meta.env.PROD 
-    ? 'https://truvamate-backend.vercel.app/api' 
+    ? 'https://truvamate-marketplace-9n7c53jdr-weenahee04-8034s-projects.vercel.app/api' 
     : 'http://localhost:5000/api');
 
 export const getAuthHeaders = async () => {
